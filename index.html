@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>The Crimson Era | ত্রাসের রাজত্ব : ফরাসি বিপ্লব</title>
+    <!-- Google Fonts & Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Cinema&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0507;
+            font-family: 'Inter', sans-serif;
+            color: #f0ede8;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* কাস্টম স্ক্রলবার */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1014;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b12a3b;
+            border-radius: 10px;
+        }
+
+        /* টেক্সট সিলেক্ট গ্লো */
+        ::selection {
+            background: #b12a3b;
+            color: #f9e0a0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* ব্লাড গ্লো ইফেক্ট */
+        .blood-glow {
+            text-shadow: 0 0 8px rgba(180, 30, 50, 0.6);
+        }
+
+        /* হিরো সেকশন (গিলোটিন অ্যানিমেশন) */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(circle at 30% 10%, #1f0b10, #020001);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, rgba(180, 30, 45, 0.02) 0px, rgba(180, 30, 45, 0.02) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+        }
+
+        .guillotine-area {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .guillotine {
+            position: relative;
+            width: 280px;
+            height: 420px;
+            transition: transform 0.2s ease;
+        }
+
+        .guillotine:hover {
+            transform: scale(1.02);
+        }
+
+        .blade {
+            position: absolute;
+            top: 80px;
+            left: 95px;
+            width: 90px;
+            height: 100px;
+            background: linear-gradient(145deg, #e6c27a, #b28b40);
+            clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+            box-shadow: 0 0 15px rgba(230, 180, 70, 0.7);
+            transition: top 0.15s ease-out;
+            z-index: 5;
+        }
+
+        .guillotine:hover .blade {
+            top: 280px;
+        }
+
+        .guillotine-frame {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #2c1c1a;
+            border: 5px solid #c99f4e;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.6);
+            border-radius: 20px 20px 10px 10px;
+        }
+
+        .hero-text {
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .hero-text h1 {
+            font-size: 4.2rem;
+            background: linear-gradient(135deg, #fff0d0, #d43f34);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .year-badge {
+            display: inline-block;
+            background: #8a1c2c;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            margin: 20px 0;
+            box-shadow: 0 2px 12px #b12a3b60;
+        }
+
+        /* কার্ড স্টাইল */
+        .glass-card {
+            background: rgba(25, 15, 18, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            border: 1px solid rgba(190, 70, 70, 0.3);
+            transition: all 0.3s;
+            padding: 1.8rem;
+        }
+
+        .glass-card:hover {
+            border-color: #c88a3e;
+            box-shadow: 0 15px 30px -12px #b12a3b40;
+            transform: translateY(-5px);
+        }
+
+        .icon-red {
+            color: #d9433e;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* সেকশন টাইটেল */
+        .section-title {
+            font-size: 2.8rem;
+            border-left: 8px solid #b12a3b;
+            padding-left: 25px;
+            margin-bottom: 50px;
+            margin-top: 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-num {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #e09d32;
+        }
+
+        /* কার্টুন ক্যারেক্টার */
+        .cartoon-guide {
+            position: fixed;
+            bottom: 30px;
+            right: 25px;
+            z-index: 99;
+            background: #1e1217cc;
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 10px 20px 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid #b95c3a;
+            cursor: pointer;
+            transition: 0.2s;
+            max-width: 280px;
+        }
+
+        .cartoon-guide:hover {
+            background: #2c1a1f;
+            transform: scale(1.03);
+        }
+
+        .cartoon-img {
+            width: 65px;
+            height: 65px;
+            background: #d9a13b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 0 0 3px #510e1c;
+        }
+
+        /* ফুটার মেমোরি ভল্ট */
+        .memory-vault {
+            background: #0d0609;
+            border-radius: 60px 60px 30px 30px;
+            padding: 45px 40px;
+            margin: 70px 0 50px;
+            background-image: radial-gradient(circle at 10% 20%, #211218 2%, transparent 2.5%);
+            background-size: 28px 28px;
+        }
+
+        .btn-memorize {
+            background: #a42838;
+            border: none;
+            color: white;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0 30px;
+            border-top: 1px solid #3a2228;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 950px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 2.7rem;
+            }
+            .guillotine-area {
+                margin-top: 30px;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- কার্টুন গাইড : মাস্টার ম্যাক্স (রোবসপিয়রের বন্ধু) -->
+<div class="cartoon-guide" id="maxGuide">
+    <div class="cartoon-img">
+        🧑‍🎓✒️
+    </div>
+    <div>
+        <strong style="color:#f1c40f;">মাস্টার ম্যাক্স</strong><br>
+        <span style="font-size:0.8rem;">"৩-‘র’ মনে থাকে? রক্তপাত, রক্ষা, রোবসপিয়র!"</span>
+    </div>
+</div>
+
+<!-- হিরো সেকশন : দ্য গ্রেট গিলোটিন -->
+<section class="hero">
+    <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px;">
+        <div class="hero-text">
+            <span class="year-badge"><i class="fas fa-skull"></i> ১৭৯৩ – ১৭৯৪</span>
+            <h1>ত্রাসের রাজত্ব <br> Reign of Terror</h1>
+            <p style="font-size: 1.3rem; max-width: 550px; margin: 20px 0;">য�ন বিপ্লব নিজেই <span style="color:#e66a4a;">রক্তপিপাসু</span> হয়ে উঠল, আর গিলোটিন হয়ে উঠল আইনের একমাত্র ভাষা।</p>
+            <div>
+                <i class="fas fa-gavel"></i> জ্যাকোবিন দল &nbsp;&nbsp; <i class="fas fa-charging-station"></i> রোবসপিয়র
+            </div>
+        </div>
+        <div class="guillotine-area">
+            <div class="guillotine">
+                <div class="guillotine-frame"></div>
+                <div class="blade" id="movingBlade"></div>
+                <div style="position: absolute; bottom:-20px; left: 35%; font-weight: bold; color:#d67c42;">গিলোটিন</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="container">
+    <!-- সেকশন ০১ : কারণ (Triggers) -->
+    <div>
+        <h2 class="section-title"><i class="fas fa-bolt"></i> কেন 'ত্রাস'? — চার বড় কার্ড</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 35px;">
+            <div class="glass-card"> <div class="icon-red"><i class="fas fa-shield-alt"></i></div> <h3>বিপ্লবের অস্তিত্ব রক্ষা</h3> <p>ফ্রান্স তখন ইংল্যান্ড, অস্ট্রিয়া, প্রুশিয়া দ্বারা বেষ্টিত। বহিঃশত্রু মোকাবিলায় কঠোর শাসন অপরিহার্য ছিল।</p> </div>
+            <div class="glass-card"> <div class="icon-red"><i class="fas fa-fist-raised"></i></div> <h3>গৃহযুদ্ধ (ভেন্ডি)</h3> <p>ফ্রান্সের ভেতরেই রাজতন্ত্রপন্থীরা বিদ্রোহ শুরু করে। এই ষড়যন্ত্র দমন করতে চরম নীতি নেওয়া হয়।</p> </div>
+            <div class="glass-card"> <div class="icon-red"><i class="fas fa-bread-slice"></i></div> <h3>দুর্ভিক্ষ ও কালোবাজারি</h3> <p>অর্থনৈতিক পতন, খাদ্যের অভাবে জনগণ ক্ষিপ্ত। কালোবাজারি ঠেকাতে সংসদ কঠোরভাবে ব্যবস্থা নেয়।</p> </div>
+            <div class="glass-card"> <div class="icon-red"><i class="fas fa-brain"></i></div> <h3>রোবসপিয়রের আদর্শ</h3> <p>"সন্ত্রাস ছাড়া সদ্গুণ অচল" — জননিরাপত্তার নামে সন্ত্রাসকে বৈধতা দেওয়া হয়।</p> </div>
+        </div>
+    </div>
+
+    <!-- সেকশন ০২ : শাসন পরিচালনা (অ্যাডমিন প্যানেল স্টাইল)-->
+    <h2 class="section-title" style="margin-top: 80px;"><i class="fas fa-landmark"></i> ⛓️ ত্রাসের শাসন – যন্ত্রের মতো সাজানো</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: space-between;">
+        <div class="glass-card" style="flex:1;">
+            <i class="fas fa-users" style="font-size: 2rem; color:#dc6d4a;"></i>
+            <h3>জননিরাপত্তা কমিটি (CPS)</h3>
+            <p>১২ সদস্যের এই কমিটি ছিল দেশের প্রকৃত হর্তাকর্তা। রোবসপিয়র এখান থেকে পুরো ত্রাসের নির্দেশনা দেন।</p>
+        </div>
+        <div class="glass-card" style="flex:1;">
+            <i class="fas fa-gavel" style="font-size: 2rem; color:#dc6d4a;"></i>
+            <h3>বিপ্লবী ট্রাইব্যুনাল</h3>
+            <p>কোনো আইনজীবী নয়! মাত্র ২টি রায় — 'নির্দোষ' বা 'মৃত্যু'। প্রায় কোন সুযোগ না দিয়ে শিরশ্ছেদ করা হতো।</p>
+        </div>
+        <div class="glass-card" style="flex:1;">
+            <i class="fas fa-file-signature" style="font-size: 2rem; color:#dc6d4a;"></i>
+            <h3>সন্দেহভাজন আইন</h3>
+            <p>সন্দেহের বশে যেকোনো ব্যক্তিকে গ্রেপ্তার। প্রায় ৩ লক্ষ মানুষ কারারুদ্ধ হয়, অনেকের মৃত্যু ঘটে। </p>
+        </div>
+        <div class="glass-card" style="flex:1;">
+            <i class="fas fa-axe" style="font-size: 2rem; color:#dc6d4a;"></i>
+            <h3>গিলোটিনের উৎসব</h3>
+            <p>রাজা ১৬শ লুই, রানি মারি আন্তোয়ানেত, এমনকি বিজ্ঞানী লাভোয়াজিয়ের — সবাই এখানে নিহত হন।</p>
+        </div>
+    </div>
+
+    <!-- পরিসংখ্যান ও প্রভাব সেকশন ০৩ -->
+    <h2 class="section-title"><i class="fas fa-chart-line"></i> ফলাফল ও প্রভাব (The Aftermath)</h2>
+    <div class="stats-grid">
+        <div class="glass-card"> <div class="stat-num">১৭,০০০+</div> <p>সরকারি মতে নিহত</p> <small>বেসরকারি হিসাবে ~৪০,০০০</small> </div>
+        <div class="glass-card"> <div class="stat-num">জাতীয়তাবোধ</div> <p>সাধারণ ফরাসিদের মধ্যে দেশপ্রেম ও প্রতিরোধের শক্তি জাগ্রত হয়।</p> </div>
+        <div class="glass-card"> <div class="stat-num">মধ্যবিত্তের জয়</div> <p>অভিজাত শ্রেণির দাপট চিরতরে ধ্বংস, বুর্জোয়ারা শক্তিশালী অবস্থান পায়।</p> </div>
+        <div class="glass-card"> <div class="stat-num">থার্মিডোরীয় বিপর্যয়</div> <p>১৭৯৪ সালের জুলাই — রোবসপিয়র নিজেই গিলোটিনে মারা যান। ত্রাসের সমাপ্তি।</p> </div>
+    </div>
+
+    <!-- গভীর উপলব্ধি: এক্সট্রা নোট -->
+    <div class="glass-card" style="margin: 50px 0; background: #1d1218;">
+        <i class="fas fa-scroll" style="color:#e0a878; font-size: 2rem;"></i>
+        <h3 style="margin: 15px 0;">📜 গভীর দৃষ্টি: ত্রাসের রাজত্ব কি পুরোপুরি খারাপ ছিল?</h3>
+        <p>না! এই চরম দমননীতির কারণেই ফ্রান্স বিভক্ত হয়ে যায়নি এবং বিপ্লব টিকে গিয়েছিল। তবে রোবসপিয়র যখন নিজের বন্ধু ড্যান্টন, ডেমুলিনদেরও গিলোটিনে পাঠালেন, জনমত তার বিপক্ষে যায়। থার্মিডোর ৯ তারিখেই তার পতন অনিবার্য ছিল।</p>
+    </div>
+
+    <!-- মেমোরি ভল্ট : ৩-'র' ফর্মুলা + টিপস -->
+    <div class="memory-vault">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 25px;">
+            <div>
+                <i class="fas fa-brain" style="font-size: 3rem; color:#e3b87c;"></i>
+                <h2 style="font-size: 2rem;">🧠 দ্রুত মুখস্থ করার চাবি</h2>
+                <p style="font-size: 1.2rem;">পরীক্ষায় / আলোচনায় এই বড় অধ্যায় ধরে রাখতে <strong style="color:#ed7a5a;">৩-টি 'র'</strong> সূত্র মাথায় রাখো!</p>
+                <ul style="line-height: 2; margin-top: 15px; list-style-type: none;">
+                    <li>🔴 <strong>রক্তপাত</strong> – গিলোটিনে হাজারো মানুষের মৃত্যু</li>
+                    <li>🛡️ <strong>রক্ষা</strong> – বৈদেশিক আক্রমণ থেকে বিপ্লব রক্ষার নামে সন্ত্রাস</li>
+                    <li>🎭 <strong>রোবসপিয়র</strong> – এই নাটকের প্রধান রচয়িতা ও পরিচালক</li>
+                </ul>
+                <div class="btn-memorize" onclick="alert('৩-‘র’ সূত্র: রক্তপাত ↔️ রক্ষা ↔️ রোবসপিয়র')">⭐ প্র্যাকটিস কর</div>
+            </div>
+            <div style="background: #270f16; padding: 20px; border-radius: 35px; min-width: 220px;">
+                <i class="fas fa-hourglass-half"></i> <strong>শর্টকাট টিপস</strong><br>
+                📍 সময়: ১৭৯৩-১৭৯৪ (মাত্র ১ বছর)<br>
+                📍 নেতা: ম্যাক্সিমিলিয়ান রোবসপিয়র + জ্যাকোবিন ক্লাব<br>
+                📍 মূল বাণী: "সন্ত্রাস ছাড়া সদ্গুণ অচল"<br>
+                📍 শেষ পরিণতি: থার্মিডোরীয় অভ্যুত্থান, নিজের যন্ত্রেই মৃত্যু।
+            </div>
+        </div>
+    </div>
+
+    <!-- বোনাস টেবিল : বিখ্যাত শিকার -->
+    <div style="margin-bottom: 50px;">
+        <h3><i class="fas fa-tombstone"></i> গিলোটিনের বিখ্যাত ব্যক্তিত্ব</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px;">
+            <div class="glass-card">👑 রাজা ১৬শ লুই</div>
+            <div class="glass-card">👸 মারি আন্তোয়ানেত</div>
+            <div class="glass-card">⚛️ লাভোয়াজিয়ের (রসায়নবিদ)</div>
+            <div class="glass-card">📜 জর্জ দান্তোঁ (বিপ্লবী নেতা)</div>
+            <div class="glass-card">📰 ক্যামিল দেমুলিন</div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p><i class="fas fa-book-open"></i> The Crimson Era : Blood & Revolution | ইতিহাসের সেই রক্তাক্ত পাতা যা ফ্রান্সকে বদলে দিয়েছিল</p>
+        <p style="margin-top: 8px;">⚡ মনে রাখো, সন্ত্রাসের রাজত্ব একদিন শেষ হয়, কিন্তু দেশপ্রেম ও নাগরিক অধিকারের পথ বদলে দেয়।</p>
+        <p>🖌️ সম্পূর্ণ ডিজাইন – ম্যাক্সিমাম স্পিড রিভিশনের জন্য “৩ র”-সহ কাস্টম গাইড</p>
+    </div>
+</footer>
+
+<!-- ব্লেড অ্যানিমেশন ও টুলটিপ ইন্টারঅ্যাক্ট -->
+<script>
+    const blade = document.getElementById('movingBlade');
+    const guillotineDiv = document.querySelector('.guillotine');
+    guillotineDiv.addEventListener('mousemove', function(e) {
+        let rect = guillotineDiv.getBoundingClientRect();
+        let y = e.clientY - rect.top;
+        if (y > 50 && y < 320) {
+            let newTop = 70 + (y * 0.5);
+            if (newTop > 280) newTop = 280;
+            blade.style.top = newTop + 'px';
+        }
+    });
+    guillotineDiv.addEventListener('mouseleave', function() {
+        blade.style.top = '80px';
+    });
+    // কার্টুন ক্যারেক্টার ক্লিক করলে ইম্পোর্ট্যান্ট ডায়ালগ
+    document.getElementById('maxGuide').addEventListener('click', () => {
+        alert("মাস্টার ম্যাক্স বলছে: ✨ ত্রাসের রাজত্বের চারটি জিনিস বারবার বলো - গিলোটিন, রোবসপিয়র, সন্দেহভাজন আইন, থার্মিডোরীয় প্রতিক্রিয়া! ✨");
+    });
+    // স্ক্রল এনিমেশন স্মুথ
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+</script>
+</body>
+</html>
